@@ -26,7 +26,7 @@
   }
   .out {
     margin-top: 18px; padding: 16px; background: #050608; border: 1px dashed #22c55e;
-    border-radius: 8px; text-align: center; font-size: 20px; font-weight: bold;
+    border-radius: 8px; text-align: center; font-size: 18px; font-weight: bold;
     color: #4ade80; word-break: break-all; cursor: pointer;
   }
 </style>
@@ -48,7 +48,7 @@
     <button class="qbtn" onclick="setItem('FUR_GOLD')">Gold Fur</button>
   </div>
 
-  <label>3. Твой Secret Code (виден глазами, без автоподстановки)</label>
+  <label>3. Твой Secret Code</label>
   <input type="text" id="secret" autocomplete="off" placeholder="Введи Tears2026">
 
   <button class="gen-btn" onclick="createCode()">СГЕНЕРИРОВАТЬ ПРОМОКОД</button>
@@ -76,13 +76,13 @@
 
     localStorage.setItem("tears_promo_secret_v2", secret);
 
-    const raw = new TextEncoder().encode(uid + item + secret);
+    const orderId = Math.floor(1000 + Math.random() * 9000).toString();
+    const raw = new TextEncoder().encode(uid + item + orderId + secret);
     const hashBuffer = await crypto.subtle.digest("SHA-256", raw);
     const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
     const sig = hashHex.slice(0, 10).toUpperCase();
 
-    const finalCode = `${item}-${sig}`;
-    document.getElementById("resultBox").innerText = finalCode;
+    document.getElementById("resultBox").innerText = `${item}-${orderId}-${sig}`;
   }
 
   function copyCode() {
